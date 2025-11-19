@@ -31,12 +31,13 @@ export const ObjectParser = <
         path: inp.path
       };
     } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
       return {
         value: ValidationFail,
         errors: [
           {
             path: inp.path,
-            message: err.message
+            message
           }
         ],
         schema
@@ -50,7 +51,7 @@ export const ObjectParser = <
     return { ...emptyResult, schema };
   }
 
-  if (typeof inp.value !== 'object') {
+  if (typeof inp.value !== 'object' || inp.value === null) {
     return {
       value: ValidationFail,
       errors: [
@@ -67,9 +68,12 @@ export const ObjectParser = <
   const errors: ValidationError[] = [];
 
   Object.entries(schema).forEach(([propName, propParser]) => {
+    const propValue = Object.prototype.hasOwnProperty.call(inp.value, propName)
+      ? inp.value[propName]
+      : undefined;
     const propResult = propParser({
       path: [...inp.path, `Property "${propName}"`],
-      value: inp.value[propName]
+      value: propValue
     });
 
     errors.push(...propResult.errors);

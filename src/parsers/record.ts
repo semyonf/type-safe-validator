@@ -31,7 +31,7 @@ export const RecordParser = <
       return emptyResult;
     }
 
-    if (typeof inp.value !== 'object') {
+    if (typeof inp.value !== 'object' || inp.value === null) {
       return {
         value: ValidationFail,
         errors: [
@@ -43,18 +43,20 @@ export const RecordParser = <
       };
     }
 
-    const propResults = Object.keys(inp.value).map(key => {
-      return [
-        keyParser({
-          path: [...inp.path, `Property ${key} Key`],
-          value: key
-        }),
-        elementParser({
-          path: [...inp.path, `Property ${key} Value`],
-          value: inp.value[key]
-        })
-      ];
-    });
+    const propResults = Object.keys(inp.value)
+      .filter(key => Object.prototype.hasOwnProperty.call(inp.value, key))
+      .map(key => {
+        return [
+          keyParser({
+            path: [...inp.path, `Property ${key} Key`],
+            value: key
+          }),
+          elementParser({
+            path: [...inp.path, `Property ${key} Value`],
+            value: inp.value[key]
+          })
+        ];
+      });
 
     const hasErrors = propResults.some(
       r => r[0].errors.length > 0 || r[1].errors.length > 0
@@ -86,10 +88,10 @@ function flatten<T>(arr: readonly (T | readonly T[])[]): readonly T[] {
   const ret: T[] = [];
 
   for (const item of arr) {
-    if ('map' in item) {
+    if (Array.isArray(item)) {
       ret.push(...item);
     } else {
-      ret.push(item);
+      ret.push(item as T);
     }
   }
 

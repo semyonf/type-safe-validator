@@ -33,9 +33,11 @@ export const IntersectionParser = <
   // tslint:disable-next-line: no-let
   let returnObj: any = {};
 
-  for (const parser of schema) {
+  // tslint:disable-next-line: no-let
+  for (let index = 0; index < schema.length; index++) {
+    const parser = schema[index];
     const parserResult = parser({
-      path: [...inp.path, `Parser ${schema.indexOf(parser)}`],
+      path: [...inp.path, `Parser ${index}`],
       value: inp.value
     });
 

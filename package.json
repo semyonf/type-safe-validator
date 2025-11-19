@@ -5,7 +5,15 @@
   "main": "build/main/index.js",
   "typings": "build/main/index.d.ts",
   "module": "build/module/index.js",
-  "repository": "https://github.com/semyonf/type-safe-validator",
+  "author": "Semyon Fomin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/semyonf/type-safe-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/semyonf/type-safe-validator/issues"
+  },
+  "homepage": "https://github.com/semyonf/type-safe-validator#readme",
   "license": "MIT",
   "keywords": [
     "typescript",
@@ -13,7 +21,14 @@
     "inference",
     "schema",
     "types",
-    "runtime"
+    "runtime",
+    "type-safe",
+    "validator",
+    "schema-validation",
+    "runtime-validation",
+    "type-inference",
+    "parser",
+    "type-checking"
   ],
   "scripts": {
     "describe": "npm-scripts-info",
