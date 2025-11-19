@@ -28,9 +28,11 @@ export const UnionParser = <
 
   const errors: ValidationError[] = [];
 
-  for (const parser of schema) {
+  // tslint:disable-next-line: no-let
+  for (let index = 0; index < schema.length; index++) {
+    const parser = schema[index];
     const parserResult = parser({
-      path: [...inp.path, `Parser ${schema.indexOf(parser)}`],
+      path: [...inp.path, `Parser ${index}`],
       value: inp.value
     });
 
@@ -40,8 +42,13 @@ export const UnionParser = <
 
     const key = options && options.key;
 
-    if (key) {
-      const objectKeyValue = inp.value[key];
+    if (key && typeof inp.value === 'object' && inp.value !== null) {
+      const objectKeyValue = Object.prototype.hasOwnProperty.call(
+        inp.value,
+        key
+      )
+        ? inp.value[key]
+        : undefined;
 
       const objectSchema = (parserResult as any).schema;
 

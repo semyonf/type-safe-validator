@@ -50,7 +50,7 @@ export const StringParser = <TOptions extends StringOptions>(
       if (inp.value.length < options.minLength) {
         errors.push({
           path: inp.path,
-          message: `Value "${inp.value}" must be a least ${options.minLength} characters`
+          message: `Value "${inp.value}" must be at least ${options.minLength} characters`
         });
       }
     }
@@ -68,7 +68,7 @@ export const StringParser = <TOptions extends StringOptions>(
       if (!options.regExp.test(inp.value)) {
         errors.push({
           path: inp.path,
-          message: `Value "${inp.value}" must be at most ${options.maxLength} characters`
+          message: `Value "${inp.value}" does not match the required pattern`
         });
       }
     }

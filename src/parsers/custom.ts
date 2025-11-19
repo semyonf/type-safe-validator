@@ -27,9 +27,10 @@ export const CustomParser = <TValue, TOptions extends StandardOptions>(
       errors: []
     };
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     return {
       value: ValidationFail,
-      errors: [{ path: inp.path, message: err.message }]
+      errors: [{ path: inp.path, message }]
     };
   }
 };

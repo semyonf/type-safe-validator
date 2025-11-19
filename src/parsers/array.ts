@@ -58,10 +58,10 @@ function flatten<T>(arr: readonly (T | readonly T[])[]): readonly T[] {
   const ret: T[] = [];
 
   for (const item of arr) {
-    if ('map' in item) {
+    if (Array.isArray(item)) {
       ret.push(...item);
     } else {
-      ret.push(item);
+      ret.push(item as T);
     }
   }
 
